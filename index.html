@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eid Festival by Abdul Moez</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0d3529 0%, #2b1e5c 30%, #5d2a7d 50%, #e67e25 70%, #ff6b6b 100%);
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+            transition: background 1s ease;
+        }
+        
+        .controls-panel {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 15px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.5);
+            max-width: 300px;
+        }
+        
+        .controls-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: #ffd700;
+            text-align: center;
+        }
+        
+        .control-group {
+            margin-bottom: 15px;
+        }
+        
+        .control-label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: #fff;
+        }
+        
+        select, button {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        select:hover, button:hover {
+            border-color: #ffd700;
+            transform: translateY(-2px);
+        }
+        
+        .color-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-top: 10px;
+        }
+        
+        .color-option {
+            height: 40px;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .color-option:hover {
+            transform: scale(1.1);
+        }
+        
+        .color-option.active {
+            border-color: white;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: linear-gradient(145deg, rgba(43, 30, 92, 0.9), rgba(13, 53, 41, 0.9));
+            border-radius: 25px;
+            padding: 45px;
+            box-shadow: 
+                0 20px 50px rgba(0, 0, 0, 0.5),
+                0 0 0 1px rgba(230, 126, 37, 0.3),
+                0 0 30px rgba(230, 126, 37, 0.1);
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s ease;
+        }
+        
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 25px;
+            padding: 3px;
+            background: linear-gradient(45deg, #e67e25, #ff6b6b, #5d2a7d, #2b1e5c);
+            -webkit-mask: 
+                linear-gradient(#fff 0 0) content-box, 
+                linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            z-index: -1;
+        }
+        
+        .moon-stars {
+            position: absolute;
+            top: 35px;
+            right: 35px;
+            font-size: 2.8rem;
+            background: linear-gradient(45deg, #ffd700, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.5));
+        }
+        
+        .lanterns {
+            position: absolute;
+            bottom: 35px;
+            left: 35px;
+            font-size: 2.2rem;
+            color: #ff6b6b;
+            animation: glow 2s infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 5px #ff6b6b); }
+            to { filter: drop-shadow(0 0 20px #ff6b6b); }
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 45px;
+            padding-bottom: 30px;
+            border-bottom: 3px solid;
+            border-image: linear-gradient(90deg, #e67e25, #ff6b6b, #5d2a7d) 1;
+            position: relative;
+        }
+        
+        h1 {
+            font-size: 4rem;
+            background: linear-gradient(to right, #ffd700, #ff6b6b, #e67e25);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+        
+        .author {
+            font-size: 2rem;
+            color: #fff;
+            background: linear-gradient(90deg, transparent, rgba(230, 126, 37, 0.4), rgba(255, 107, 107, 0.4), transparent);
+            padding: 12px 40px;
+            display: inline-block;
+            border-radius: 30px;
+            margin-top: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .sentences-container {
+            background: linear-gradient(145deg, rgba(91, 44, 125, 0.3), rgba(43, 30, 92, 0.3));
+            border-radius: 20px;
+            padding: 40px;
+            margin: 35px 0;
+            border: 1px solid rgba(230, 126, 37, 0.4);
+            backdrop-filter: blur(10px);
+            box-shadow: 
+                inset 0 0 20px rgba(0, 0, 0, 0.2),
+                0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .sentence {
+            font-size: 1.7rem;
+            line-height: 1.9;
+            margin-bottom: 28px;
+            padding: 15px 25px;
+            border-left: 6px solid;
+            border-image: linear-gradient(to bottom, #e67e25, #ff6b6b) 1;
+            position: relative;
+            transition: all 0.4s ease;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 0 12px 12px 0;
+        }
+        
+        .sentence:hover {
+            transform: translateX(15px);
+            background: linear-gradient(90deg, rgba(230, 126, 37, 0.15), rgba(91, 44, 125, 0.15));
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .sentence-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #e67e25, #ff6b6b);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: bold;
+            margin-right: 20px;
+            font-size: 1.3rem;
+            box-shadow: 0 4px 10px rgba(230, 126, 37, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .footer-note {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 2px solid;
+            border-image: linear-gradient(90deg, transparent, #e67e25, #ff6b6b, #5d2a7d, transparent) 1;
+            font-size: 1.4rem;
+            background: linear-gradient(to right, #ffd700, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        
+        .floating-elements {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .floating-element {
+            position: absolute;
+            font-size: 2rem;
+            animation: float 20s infinite linear;
+            filter: drop-shadow(0 0 10px currentColor);
+        }
+        
+        .eid-decorations {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+        
+        .decoration-item {
+            font-size: 3.5rem;
+            animation: floatAndGlow 3s infinite ease-in-out;
+            filter: drop-shadow(0 0 10px currentColor);
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+        
+        @keyframes floatAndGlow {
+            0%, 100% { 
+                transform: translateY(0) scale(1); 
+                filter: drop-shadow(0 0 10px currentColor);
+            }
+            50% { 
+                transform: translateY(-20px) scale(1.2); 
+                filter: drop-shadow(0 0 20px currentColor);
+            }
+        }
+        
+        .language-indicator {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            color: #ffd700;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            z-index: 100;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px;
+                margin: 15px;
+            }
+            
+            h1 {
+                font-size: 2.8rem;
+            }
+            
+            .sentence {
+                font-size: 1.4rem;
+                padding: 12px 18px;
+            }
+            
+            .sentence-number {
+                width: 35px;
+                height: 35px;
+                line-height: 35px;
+                font-size: 1.1rem;
+            }
+            
+            .moon-stars, .lanterns {
+                font-size: 2rem;
+            }
+            
+            .decoration-item {
+                font-size: 2.5rem;
+            }
+            
+            .controls-panel {
+                position: relative;
+                top: 0;
+                right: 0;
+                max-width: 100%;
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="language-indicator" id="languageIndicator">Language: English</div>
+    
+    <div class="controls-panel">
+        <div class="controls-title">🎨 Customize Eid Project</div>
+        
+        <div class="control-group">
+            <div class="control-label">🎨 Color Theme</div>
+            <div class="color-options">
+                <div class="color-option active" style="background: linear-gradient(135deg, #0d3529, #2b1e5c, #5d2a7d, #e67e25, #ff6b6b);" data-theme="default"></div>
+                <div class="color-option" style="background: linear-gradient(135deg, #0c2461, #1e3799, #4a69bd, #f6b93b, #e55039);" data-theme="golden"></div>
+                <div class="color-option" style="background: linear-gradient(135deg, #006266, #1289A7, #12CBC4, #FDA7DF, #ED4C67);" data-theme="tropical"></div>
+                <div class="color-option" style="background: linear-gradient(135deg, #3d3d3d, #6D214F, #B33771, #F97F51, #55E6C1);" data-theme="magenta"></div>
+                <div class="color-option" style="background: linear-gradient(135deg, #2C3A47, #6a89cc, #82ccdd, #f8c291, #e55039);" data-theme="ocean"></div>
+                <div class="color-option" style="background: linear-gradient(135deg, #182C61, #3B3B98, #FD7272, #FEA47F, #25CCF7);" data-theme="vibrant"></div>
+            </div>
+        </div>
+        
+        <div class="control-group">
+            <div class="control-label">🌐 Language Translation</div>
+            <select id="languageSelect">
+                <option value="en">English</option>
+                <option value="ur">Urdu (اردو)</option>
+                <option value="ar">Arabic (العربية)</option>
+                <option value="fa">Persian (فارسی)</option>
+                <option value="fr">French (Français)</option>
+                <option value="es">Spanish (Español)</option>
+                <option value="tr">Turkish (Türkçe)</option>
+                <option value="ru">Russian (Русский)</option>
+                <option value="zh">Chinese (中文)</option>
+                <option value="hi">Hindi (हिन्दी)</option>
+                <option value="bn">Bengali (বাংলা)</option>
+                <option value="ps">Pashto (پښتو)</option>
+            </select>
+        </div>
+        
+        <div class="control-group">
+            <div class="control-label">✨ Special Effects</div>
+            <button id="toggleEffects">Toggle Floating Elements</button>
+        </div>
+    </div>
+    
+    <div class="floating-elements" id="floatingElements"></div>
+    
+    <div class="container" id="mainContainer">
+        <div class="moon-stars">
+            <i class="fas fa-moon"></i>
+            <i class="fas fa-star"></i>
+        </div>
+        
+        <div class="lanterns">
+            <i class="fas fa-lightbulb"></i>
+        </div>
+        
+        <header>
+            <h1 id="title">EID FESTIVAL</h1>
+            <div class="author" id="author">by Abdul Moez</div>
+        </header>
+        
+        <div class="sentences-container">
+            <div class="sentence" id="sentence1">
+                <span class="sentence-number">1</span>
+                <span class="sentence-text">Eid is a happy Muslim festival with two celebrations every year.</span>
+            </div>
+            
+            <div class="sentence" id="sentence2">
+                <span class="sentence-number">2</span>
+                <span class="sentence-text">On Eid al-Adha, people sacrifice a cow or sheep for Qurbani.</span>
+            </div>
+            
+            <div class="sentence" id="sentence3">
+                <span class="sentence-number">3</span>
+                <span class="sentence-text">They put the meat in bags and share it with family and poor people.</span>
+            </div>
+            
+            <div class="sentence" id="sentence4">
+                <span class="sentence-number">4</span>
+                <span class="sentence-text">People visit each other's homes and celebrate together.</span>
+            </div>
+            
+            <div class="sentence" id="sentence5">
+                <span class="sentence-number">5</span>
+                <span class="sentence-text">They prepare beautiful tables with fruits, dried fruits, and cakes.</span>
+            </div>
+            
+            <div class="sentence" id="sentence6">
+                <span class="sentence-number">6</span>
+                <span class="sentence-text">My favorite dried fruit is almonds, which we eat during Eid.</span>
+            </div>
+            
+            <div class="sentence" id="sentence7">
+                <span class="sentence-number">7</span>
+                <span class="sentence-text">Children love Eid because guests give them money as gifts.</span>
+            </div>
+            
+            <div class="sentence" id="sentence8">
+                <span class="sentence-number">8</span>
+                <span class="sentence-text">They buy games and toys with the Eid money they receive.</span>
+            </div>
+            
+            <div class="sentence" id="sentence9">
+                <span class="sentence-number">9</span>
+                <span class="sentence-text">People wear new traditional clothes called Perahan Tunban.</span>
+            </div>
+            
+            <div class="sentence" id="sentence10">
+                <span class="sentence-number">10</span>
+                <span class="sentence-text">Children play with air guns at night, like on New Year's Eve.</span>
+            </div>
+            
+            <div class="sentence" id="sentence11">
+                <span class="sentence-number">11</span>
+                <span class="sentence-text">Both Eids start with special prayers in the mosque together.</span>
+            </div>
+            
+            <div class="sentence" id="sentence12">
+                <span class="sentence-number">12</span>
+                <span class="sentence-text">Eid is a time for sharing happiness with everyone in the community.</span>
+            </div>
+        </div>
+        
+        <div class="eid-decorations">
+            <div class="decoration-item" style="color: #ffd700;">🌙</div>
+            <div class="decoration-item" style="color: #ff6b6b;">⭐</div>
+            <div class="decoration-item" style="color: #e67e25;">🕌</div>
+            <div class="decoration-item" style="color: #5d2a7d;">✨</div>
+        </div>
+        
+        <div class="footer-note" id="footerNote">
+            Eid Mubarak! May this festival bring joy and peace to everyone.
+        </div>
+    </div>
+
+    <script>
+        // Language translations
+        const translations = {
+            en: {
+                title: "EID FESTIVAL",
+                author: "by Abdul Moez",
+                sentences: [
+                    "Eid is a happy Muslim festival with two celebrations every year.",
+                    "On Eid al-Adha, people sacrifice a cow or sheep for Qurbani.",
+                    "They put the meat in bags and share it with family and poor people.",
+                    "People visit each other's homes and celebrate together.",
+                    "They prepare beautiful tables with fruits, dried fruits, and cakes.",
+                    "My favorite dried fruit is almonds, which we eat during Eid.",
+                    "Children love Eid because guests give them money as gifts.",
+                    "They buy games and toys with the Eid money they receive.",
+                    "People wear new traditional clothes called Perahan Tunban.",
+                    "Children play with air guns at night, like on New Year's Eve.",
+                    "Both Eids start with special prayers in the mosque together.",
+                    "Eid is a time for sharing happiness with everyone in the community."
+                ],
+                footer: "Eid Mubarak! May this festival bring joy and peace to everyone.",
+                indicator: "Language: English"
+            },
+            ur: {
+                title: "عید کا تہوار",
+                author: "عبدالمعز کی طرف سے",
+                sentences: [
+                    "عید ایک خوشی کا مسلم تہوار ہے جس کا سال میں دو بار جشن منایا جاتا ہے۔",
+                    "عید الاضحی پر، لوگ قربانی کے لئے گائے یا بھیڑ ذبح کرتے ہیں۔",
+                    "وہ گوشت تھیلوں میں ڈال کر اپنے خاندان اور غریبوں میں تقسیم کرتے ہیں۔",
+                    "لوگ ایک دوسرے کے گھروں میں ملنے جاتے ہیں اور اکٹھے جشن مناتے ہیں۔",
+                    "وہ پھلوں، خشک میوہ جات اور کیکوں سے خوبصورت میز تیار کرتے ہیں۔",
+                    "میرا پسندیدہ خشک میوہ بادام ہے جو ہم عید کے دوران کھاتے ہیں۔",
+                    "بچے عید سے بہت پیار کرتے ہیں کیونکہ مہمان انہیں تحفے کے طور پر پیسے دیتے ہیں۔",
+                    "وہ عید کے پیسوں سے کھلونے اور گیمز خریدتے ہیں۔",
+                    "لوگ نئے روایتی کپڑے پہنتے ہیں جنہیں پہرن ٹونبان کہتے ہیں۔",
+                    "بچے رات میں ہوائی بندوقوں سے کھیلتے ہیں، جیسے نئے سال کی شام کو۔",
+                    "دونوں عیدیں مسجد میں اجتماعی طور پر خصوصی نمازوں سے شروع ہوتی ہیں۔",
+                    "عید ہر ایک کے ساتھ خوشی بانٹنے کا وقت ہے۔"
+                ],
+                footer: "عید مبارک! یہ تہوار سب کے لئے خوشی اور امن لائے۔",
+                indicator: "زبان: اردو"
+            },
+            ar: {
+                title: "عيد الفطر",
+                author: "بقلم عبد المعز",
+                sentences: [
+                    "العيد هو عيد مسلم سعيد مع احتفالين كل عام.",
+                    "في عيد الأضحى، يضحي الناس بقرة أو خروف للقربان.",
+                    "يضعون اللحم في أكياس ويشاركونه مع العائلة والفقراء.",
+                    "يزور الناس منازل بعضهم البعض ويحتفلون معًا.",
+                    "يعدون طاولات جميلة بالفواكه والفواكه المجففة والكعك.",
+                    "فاكهتي المجففة المفضلة هي اللوز والتي نأكلها خلال العيد.",
+                    "الأطفال يحبون العيد لأن الضيوف يعطونهم المال كهدايا.",
+                    "يشترون الألعاب والدمى بأموال العيد التي يتلقونها.",
+                    "يرتدي الناس ملابس تقليدية جديدة تسمى برهان تونبان.",
+                    "يلعب الأطفال بالبنادق الهوائية في الليل، مثل ليلة رأس السنة.",
+                    "تبدأ كلا العيدين بصلاة خاصة في المسجد معًا.",
+                    "العيد هو وقت لمشاركة السعادة مع الجميع في المجتمع."
+                ],
+                footer: "عيد مبارك! ليحمل هذا العيد الفرح والسلام للجميع.",
+                indicator: "اللغة: العربية"
+            },
+            fa: {
+                title: "جشن عید",
+                author: "توسط عبدالمعز",
+                sentences: [
+                    "عید یک جشن شاد مسلمانان است که دو بار در سال جشن گرفته می‌شود.",
+                    "در عید قربان، مردم گاو یا گوسفند را برای قربانی ذبح می‌کنند.",
+                    "آنها گوشت را در کیسه‌ها گذاشته و با خانواده و فقرا تقسیم می‌کنند.",
+                    "مردم به خانه‌های یکدیگر سر می‌زنند و با هم جشن می‌گیرند.",
+                    "آنها میزهای زیبایی با میوه، خشکبار و کیک آماده می‌کنند.",
+                    "خشکبار مورد علاقه من بادام است که در عید می‌خوریم.",
+                    "کودکان عید را دوست دارند زیرا مهمانان به آنها پول به عنوان هدیه می‌دهند.",
+                    "آنها با پول عید بازی و اسباب‌بازی می‌خرند.",
+                    "مردم لباس‌های سنتی جدید به نام پیرهن تنبان می‌پوشند.",
+                    "کودکان شب‌ها با تفنگ بادی بازی می‌کنند، مثل شب سال نو.",
+                    "هر دو عید با نمازهای ویژه در مسجد با هم شروع می‌شوند.",
+                    "عید زمان تقسیم شادی با همه در جامعه است."
+                ],
+                footer: "عید مبارک! این جشن شادی و صلح را برای همه به ارمغان آورد.",
+                indicator: "زبان: فارسی"
+            },
+            fr: {
+                title: "FÊTE DE L'AÏD",
+                author: "par Abdul Moez",
+                sentences: [
+                    "L'Aïd est une fête musulmane joyeuse avec deux célébrations chaque année.",
+                    "À l'Aïd al-Adha, les gens sacrifient une vache ou un mouton pour le Qurbani.",
+                    "Ils mettent la viande dans des sacs et la partagent avec la famille et les pauvres.",
+                    "Les gens se rendent visite et célèbrent ensemble.",
+                    "Ils préparent de belles tables avec des fruits, des fruits secs et des gâteaux.",
+                    "Mon fruit sec préféré est l'amande, que nous mangeons pendant l'Aïd.",
+                    "Les enfants adorent l'Aïd car les invités leur donnent de l'argent en cadeau.",
+                    "Ils achètent des jeux et des jouets avec l'argent de l'Aïd qu'ils reçoivent.",
+                    "Les gens portent de nouveaux vêtements traditionnels appelés Perahan Tunban.",
+                    "Les enfants jouent avec des fusils à air la nuit, comme le soir du Nouvel An.",
+                    "Les deux Aïd commencent par des prières spéciales à la mosquée ensemble.",
+                    "L'Aïd est un moment de partage du bonheur avec tout le monde dans la communauté."
+                ],
+                footer: "Aïd Mubarak ! Que cette fête apporte joie et paix à tous.",
+                indicator: "Langue: Français"
+            },
+            es: {
+                title: "FIESTA DEL EID",
+                author: "por Abdul Moez",
+                sentences: [
+                    "Eid es una festividad musulmana feliz con dos celebraciones cada año.",
+                    "En Eid al-Adha, las personas sacrifican una vaca u oveja para Qurbani.",
+                    "Ponen la carne en bolsas y la comparten con la familia y los pobres.",
+                    "La gente visita los hogares de los demás y celebra junta.",
+                    "Preparan hermosas mesas con frutas, frutas secas y pasteles.",
+                    "Mi fruta seca favorita son las almendras, que comemos durante el Eid.",
+                    "Los niños aman el Eid porque los invitados les dan dinero como regalos.",
+                    "Compran juegos y juguetes con el dinero del Eid que reciben.",
+                    "La gente usa ropa tradicional nueva llamada Perahan Tunban.",
+                    "Los niños juegan con pistolas de aire por la noche, como en la víspera de Año Nuevo.",
+                    "Ambos Eids comienzan con oraciones especiales en la mezquita juntos.",
+                    "Eid es un momento para compartir la felicidad con todos en la comunidad."
+                ],
+                footer: "¡Eid Mubarak! Que esta festividad traiga alegría y paz a todos.",
+                indicator: "Idioma: Español"
+            },
+            tr: {
+                title: "RAMAZAN BAYRAMI",
+                author: "Abdul Moez tarafından",
+                sentences: [
+                    "Bayram, yılda iki kez kutlanan mutlu bir Müslüman festivalidir.",
+                    "Kurban Bayramı'nda insanlar Kurban için bir inek veya koyun keser.",
+                    "Eti torbalara koyup aile ve fakirlerle paylaşırlar.",
+                    "İnsanlar birbirlerinin evlerini ziyaret eder ve birlikte kutlarlar.",
+                    "Meyve, kuru meyve ve pastalarla güzel masalar hazırlarlar.",
+                    "En sevdiğim kuru meyve, Bayram'da yediğimiz bademdir.",
+                    "Çocuklar Bayram'ı sever çünkü misafirler onlara hediye olarak para verir.",
+                    "Aldıkları Bayram parasıyla oyun ve oyuncak alırlar.",
+                    "İnsanlar Perahan Tunban adı verilen yeni geleneksel kıyafetler giyer.",
+                    "Çocuklar geceleri havayla çalışan tabancalarla oynar, Yılbaşı gecesi gibi.",
+                    "Her iki Bayram da camide birlikte kılınan özel namazlarla başlar.",
+                    "Bayram, toplumdaki herkesle mutluluğu paylaşma zamanıdır."
+                ],
+                footer: "Bayramınız mübarek olsun! Bu bayram herkese neşe ve huzur getirsin.",
+                indicator: "Dil: Türkçe"
+            }
+        };
+
+        // Color themes
+        const themes = {
+            default: {
+                body: "linear-gradient(135deg, #0d3529 0%, #2b1e5c 30%, #5d2a7d 50%, #e67e25 70%, #ff6b6b 100%)",
+                container: "linear-gradient(145deg, rgba(43, 30, 92, 0.9), rgba(13, 53, 41, 0.9))",
+                border: "linear-gradient(45deg, #e67e25, #ff6b6b, #5d2a7d, #2b1e5c)"
+            },
+            golden: {
+                body: "linear-gradient(135deg, #0c2461 0%, #1e3799 30%, #4a69bd 50%, #f6b93b 70%, #e55039 100%)",
+                container: "linear-gradient(145deg, rgba(30, 55, 153, 0.9), rgba(12, 36, 97, 0.9))",
+                border: "linear-gradient(45deg, #f6b93b, #e55039, #4a69bd, #1e3799)"
+            },
+            tropical: {
+                body: "linear-gradient(135deg, #006266 0%, #1289A7 30%, #12CBC4 50%, #FDA7DF 70%, #ED4C67 100%)",
+                container: "linear-gradient(145deg, rgba(18, 137, 167, 0.9), rgba(0, 98, 102, 0.9))",
+                border: "linear-gradient(45deg, #FDA7DF, #ED4C67, #12CBC4, #1289A7)"
+            },
+            magenta: {
+                body: "linear-gradient(135deg, #3d3d3d 0%, #6D214F 30%, #B33771 50%, #F97F51 70%, #55E6C1 100%)",
+                container: "linear-gradient(145deg, rgba(109, 33, 79, 0.9), rgba(61, 61, 61, 0.9))",
+                border: "linear-gradient(45deg, #F97F51, #55E6C1, #B33771, #6D214F)"
+            },
+            ocean: {
+                body: "linear-gradient(135deg, #2C3A47 0%, #6a89cc 30%, #82ccdd 50%, #f8c291 70%, #e55039 100%)",
+                container: "linear-gradient(145deg, rgba(106, 137, 204, 0.9), rgba(44, 58, 71, 0.9))",
+                border: "linear-gradient(45deg, #f8c291, #e55039, #82ccdd, #6a89cc)"
+            },
+            vibrant: {
+                body: "linear-gradient(135deg, #182C61 0%, #3B3B98 30%, #FD7272 50%, #FEA47F 70%, #25CCF7 100%)",
+                container: "linear-gradient(145deg, rgba(59, 59, 152, 0.9), rgba(24, 44, 97, 0.9))",
+                border: "linear-gradient(45deg, #FEA47F, #25CCF7, #FD7272, #3B3B98)"
+            }
+        };
+
+        // Initialize floating elements
+        function initFloatingElements() {
+            const floatingContainer = document.getElementById('floatingElements');
+            const eidSymbols = ['🌙', '⭐', '🕌', '✨', '🥮', '🎁', '🌠', '🕋', '💫', '🎆'];
+            const colors = ['#ffd700', '#ff6b6b', '#e67e25', '#5d2a7d', '#2b1e5c', '#0d3529'];
+            
+            floatingContainer.innerHTML = '';
+            
+            for (let i = 0; i < 35; i++) {
+                const element = document.createElement('div');
+                element.className = 'floating-element';
+                element.innerHTML = eidSymbols[Math.floor(Math.random() * eidSymbols.length)];
+                element.style.left = `${Math.random() * 100}%`;
+                element.style.animationDelay = `${Math.random() * 20}s`;
+                element.style.animationDuration = `${Math.random() * 10 + 15}s`;
+                element.style.fontSize = `${Math.random() * 25 + 15}px`;
+                element.style.opacity = Math.random() * 0.4 + 0.1;
+                element.style.color = colors[Math.floor(Math.random() * colors.length)];
+                floatingContainer.appendChild(element);
+            }
+        }
+
+        // Change language
+        function changeLanguage(lang) {
+            const translation = translations[lang];
+            if (!translation) return;
+            
+            document.getElementById('title').textContent = translation.title;
+            document.getElementById('author').textContent = translation.author;
+            document.getElementById('footerNote').textContent = translation.footer;
+            document.getElementById('languageIndicator').textContent = translation.indicator;
+            
+            for (let i = 1; i <= 12; i++) {
+                const sentenceElement = document.getElementById(`sentence${i}`);
+                if (sentenceElement) {
+                    const textSpan = sentenceElement.querySelector('.sentence-text');
+                    if (textSpan) {
+                        textSpan.textContent = translation.sentences[i-1];
+                    }
+                }
+            }
+        }
+
+        // Change theme
+        function changeTheme(themeName) {
+            const theme = themes[themeName];
+            if (!theme) return;
+            
+            document.body.style.background = theme.body;
+            
+            const container = document.getElementById('mainContainer');
+            container.style.background = theme.container;
+            
+            // Update the border gradient
+            const beforeStyle = container.querySelector('::before');
+            
+            // Remove all color options active class
+            document.querySelectorAll('.color-option').forEach(option => {
+                option.classList.remove('active');
+            });
+            
+            // Add active class to selected theme
+            document.querySelector(`.color-option[data-theme="${themeName}"]`).classList.add('active');
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize floating elements
+            initFloatingElements();
+            
+            // Language select change event
+            document.getElementById('languageSelect').addEventListener('change', function() {
+                changeLanguage(this.value);
+            });
+            
+            // Color theme selection
+            document.querySelectorAll('.color-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const theme = this.getAttribute('data-theme');
+                    changeTheme(theme);
+                });
+            });
+            
+            // Toggle floating elements
+            let effectsVisible = true;
+            document.getElementById('toggleEffects').addEventListener('click', function() {
+                const floatingContainer = document.getElementById('floatingElements');
+                effectsVisible = !effectsVisible;
+                
+                if (effectsVisible) {
+                    floatingContainer.style.display = 'block';
+                    this.textContent = 'Hide Floating Elements';
+                    initFloatingElements();
+                } else {
+                    floatingContainer.style.display = 'none';
+                    this.textContent = 'Show Floating Elements';
+                }
+            });
+            
+            // Add hover effect to sentences
+            const sentences = document.querySelectorAll('.sentence');
+            sentences.forEach(sentence => {
+                sentence.addEventListener('mouseenter', function() {
+                    this.style.boxShadow = '0 12px 25px rgba(0, 0, 0, 0.3)';
+                    this.style.borderLeft = '6px solid #ffd700';
+                });
+                
+                sentence.addEventListener('mouseleave', function() {
+                    this.style.boxShadow = 'none';
+                    this.style.borderLeft = '6px solid';
+                    this.style.borderImage = 'linear-gradient(to bottom, #e67e25, #ff6b6b) 1';
+                });
+            });
+            
+            // Add ripple effect when clicking on sentences
+            sentences.forEach(sentence => {
+                sentence.addEventListener('click', function(e) {
+                    const ripple = document.createElement('span');
+                    const rect = this.getBoundingClientRect();
+                    const size = Math.max(rect.width, rect.height);
+                    const x = e.clientX - rect.left - size / 2;
+                    const y = e.clientY - rect.top - size / 2;
+                    
+                    ripple.style.cssText = `
+                        position: absolute;
+                        border-radius: 50%;
+                        background: radial-gradient(circle, rgba(255,215,0,0.3) 0%, transparent 70%);
+                        width: ${size}px;
+                        height: ${size}px;
+                        top: ${y}px;
+                        left: ${x}px;
+                        pointer-events: none;
+                        animation: ripple 0.6s linear;
+                    `;
+                    
+                    this.appendChild(ripple);
+                    
+                    setTimeout(() => {
+                        ripple.remove();
+                    }, 600);
+                });
+            });
+            
+            // Add CSS for ripple animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes ripple {
+                    from { transform: scale(0); opacity: 1; }
+                    to { transform: scale(4); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(style);
+        });
+    </script>
+</body>
+</html>
